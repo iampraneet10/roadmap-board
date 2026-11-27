@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roadmap Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe0;--surface:#fdf9ed;--ink:#1c1b1a;--muted:#6f6a60;--line:#e4dcc8;--accent:#1c1b1a;--accent-ink:#fdf9ed;--hi:#c4622d;--warn:#b3261e;--ok:#2f7d5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1815;--surface:#232019;--ink:#efe9dc;--muted:#a39c8c;--line:#38332a;--accent:#efe9dc;--accent-ink:#1a1815;--hi:#e8895a;--warn:#ff8b82;--ok:#6fcf9f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1815;--surface:#232019;--ink:#efe9dc;--muted:#a39c8c;--line:#38332a;--accent:#efe9dc;--accent-ink:#1a1815;--hi:#e8895a;--warn:#ff8b82;--ok:#6fcf9f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;text-align:center}
+.sub{margin:0 auto 20px;color:var(--muted);max-width:62ch;text-align:center}
+.feat{margin:-8px auto 20px;color:var(--muted);font-size:13px;max-width:80ch;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar.c{justify-content:center}
+button,select,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:500}
+button:hover{border-color:var(--accent)}
+button.primary,button[aria-pressed="true"].tgl{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select,input{border:1px solid var(--line);background:var(--surface);padding:7px 9px;border-radius:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.cap input{width:64px;text-align:right}
+.chip{border-radius:99px;padding:4px 12px;font-size:13px;border:1px solid var(--gc,var(--line))}
+.chip[aria-pressed="true"]{background:var(--gc,var(--accent));color:#fff}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:220px}
+.col.over{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 8%,var(--surface))}
+.col h2{font-size:16px;margin:0;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col .d{color:var(--muted);font-size:13px;margin:0 0 10px}
+.col .st{font-size:13px;font-weight:500;color:var(--muted)}
+.col .st.bad{color:var(--warn)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;cursor:grab}
+.card.drag{opacity:.4}
+.card:hover{border-color:var(--hi)}
+.tags{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--gc,var(--line));background:color-mix(in srgb,var(--gc,var(--muted)) 16%,transparent)}
+.ef{font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+a.ef:hover{color:var(--ink);border-color:var(--hi)}
+.ef.s-Blocked{color:var(--warn);border-color:var(--warn)}
+.ef.s-Done{color:var(--ok);border-color:var(--ok)}
+.ef.s-In-progress{color:var(--hi);border-color:var(--hi)}
+.ti{font-weight:600}
+.me{color:var(--muted);font-size:13px;margin-top:4px}
+.dep{font-size:12px;color:var(--muted);margin-top:6px}
+.dep.warn{color:var(--warn);font-weight:500}
+.acts{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.acts button{font-size:12px;padding:3px 8px}
+.f{width:100%;margin-bottom:6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.r2 select,.r2 input{width:100%;min-width:0}
+.add{width:100%;border-style:dashed;color:var(--muted)}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.gi{display:flex;gap:6px;align-items:center}
+.gi i{width:12px;height:12px;border-radius:50%;background:var(--gc);flex:none}
+.gi input{flex:1;min-width:0}
+details{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+textarea{width:100%;min-height:130px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.hist{list-style:none;margin:10px 0 0;padding:0;max-height:220px;overflow:auto;font-size:13px}
+.hist li{padding:4px 0;border-bottom:1px solid var(--line)}
+.hist time{color:var(--muted);margin-right:8px}
+.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.how{margin:40px auto 0;max-width:720px;color:var(--muted);font-size:14px}
+.how h2{font-size:16px;color:var(--ink);margin:26px 0 8px;font-weight:600}
+.how h2:first-child{margin-top:0}
+.how p,.how ol{margin:0 0 10px}
+.how ol{padding-left:20px}
+.how b{color:var(--ink)}
+@media (max-width:820px){.board{grid-template-columns:1fr}}
+@media print{.noprint,.acts,.add{display:none!important}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.board{grid-template-columns:repeat(3,1fr)}.card{break-inside:avoid;cursor:default}}
+</style>
+</head>
+<body>
+<main>
+<h1>Roadmap Board</h1>
+<p class="sub">Plan what you’re doing Now, Next and Later. Add owners, quarters, Jira links and dependencies, vote on cards, and see when Now is overloaded.</p>
+<p class="feat noprint"><b>Includes:</b> drag and drop · Now capacity warning · goals and filters · owners, quarters and statuses · Jira links · dependencies · voting · change history · JSON export and import · print to PDF</p>
+
+<div class="bar c noprint">
+  <label class="cap">Now capacity <input id="cap" type="number" min="1" value="10" aria-label="Capacity of the Now column in points"> points</label>
+  <button id="sortv" class="tgl" type="button" aria-pressed="false">Sort by votes</button>
+  <button id="sample" type="button">Load sample board</button>
+  <button id="clear" type="button">Clear board</button>
+  <button id="print" class="primary" type="button">Print or save as PDF</button>
+</div>
+<div class="bar c noprint" id="chips" role="group" aria-label="Filter by goal"></div>
+<div class="bar c noprint"><label>Owner <select id="ofil" aria-label="Filter by owner"></select></label></div>
+
+<div class="board" id="board"></div>
+<p class="note noprint" id="msg" role="status"></p>
+
+<details class="noprint">
+<summary>Share, export and import</summary>
+<p class="note">There are no accounts or live editing on this page. To share a board, export it, send the text to a teammate, and they import it on their device.</p>
+<div class="bar" style="margin:10px 0 0"><button id="exp" type="button">Export board as JSON</button><button id="imp" type="button">Import pasted JSON</button><button id="copy" type="button">Show board as text</button></div>
+<textarea id="io" spellcheck="false" aria-label="Board data" placeholder="Export fills this box. To import, paste a board’s JSON here and click Import."></textarea>
+</details>
+
+<details class="noprint">
+<summary>Settings: goals and Jira</summary>
+<div class="bar" style="margin:10px 0 0"><label>Jira site URL <input id="jira" placeholder="https://yourteam.atlassian.net" size="34"></label></div>
+<p class="note">With a Jira URL set, each card’s Jira key becomes a link to that issue.</p>
+<div class="glist" id="goals"></div>
+<div class="bar" style="margin:10px 0 0"><input id="newg" placeholder="New goal name" aria-label="New goal name"><button id="addg" type="button">Add goal</button></div>
+</details>
+
+<details class="noprint">
+<summary>Change history</summary>
+<ul class="hist" id="hist"></ul>
+<div class="bar" style="margin:10px 0 0"><button id="clrh" type="button">Clear history</button></div>
+</details>
+
+<section class="how noprint">
+<h2>What this is</h2>
+<p>A Now, Next and Later roadmap shows what a team is working on without promising dates. <b>Now</b> is in progress, <b>Next</b> comes after, and <b>Later</b> is ideas with no commitment.</p>
+<h2>How to use it</h2>
+<ol>
+<li><b>Add cards</b> in any column. Give each a goal, an effort size (S, M or L), an owner, a quarter, a status, a Jira key and the result you expect.</li>
+<li><b>Move them.</b> Drag cards between columns, or use the arrow buttons on a phone. Every move is written to the change history.</li>
+<li><b>Link dependencies.</b> Pick the card each one is blocked by. A red warning appears if the blocker is planned later than the card that needs it.</li>
+<li><b>Vote.</b> Use the vote button to show demand, then sort each column by votes.</li>
+<li><b>Watch Now.</b> S, M and L count as 1, 3 and 5 points. When Now goes over your capacity, the column turns red.</li>
+<li><b>Share it.</b> Export the board as JSON for a teammate, copy it as text for a doc, or print it as a PDF.</li>
+</ol>
+<p>Your board is saved in this browser only. Votes here are counted on your device, not across a team. The sample cards, names and Jira keys are made up.</p>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CK=['now','next','later'],RK={now:0,next:1,later:2},CN={now:'Now',next:'Next',later:'Later'};
+var COLS=[['now','Now','In progress this cycle'],['next','Next','Planned once Now is done'],['later','Later','Ideas with no commitment yet']];
+var PT={S:1,M:3,L:5},PAL=['#c4622d','#2d5fa8','#2f7d5b','#8a5ca8','#b3861e','#b3261e'];
+var ST=['Not started','In progress','Blocked','Done'],QS=['','Q4 2026','Q1 2027','Q2 2027','Q3 2027'];
+var LB={t:'title',g:'goal',e:'effort',m:'result',o:'owner',q:'quarter',s:'status',j:'Jira key',b:'dependency'};
+var seq=100,flt=null,ofl='',ed=null,drag=null,S;
+function uid(){return 'c'+(++seq)+Math.random().toString(36).slice(2,5)}
+function log(m){S.log.unshift({t:Date.now(),m:m});if(S.log.length>60)S.log.length=60}
+function seed(){
+  var g=['Growth','Retention','Revenue','Tech health','Compliance'].map(function(n,i){return{id:'g'+i,n:n,c:PAL[i]}});
+  function C(t,gi,e,m,col,o,s,q,j,v){return{id:uid(),t:t,g:'g'+gi,e:e,m:m,col:col,o:o,s:s,q:q,j:j,b:'',v:v}}
+  var cs=[
+    C('Instant bank account verification',0,'L','Onboarding completion up 10 points','now','Aisha','In progress','Q4 2026','PAY-101',12),
+    C('Payout status tracker',1,'M','Support tickets about payouts down 30%','now','Rahul','Blocked','Q4 2026','PAY-114',18),
+    C('KYC renewal reminders',4,'M','100% of expiring KYCs renewed on time','now','Meera','Not started','Q4 2026','PAY-120',7),
+    C('Fix duplicate webhook events',3,'S','Zero duplicate events in a month','now','Dev','In progress','Q4 2026','PAY-127',5),
+    C('Merchant dashboard v2',1,'L','Weekly active merchants up 15%','next','Aisha','Not started','Q1 2027','PAY-133',15),
+    C('Bulk payout upload',2,'M','Average payout volume per merchant up 20%','next','Rahul','Not started','Q1 2027','PAY-140',9),
+    C('Settlement report export',1,'S','Finance team requests down 40%','next','Meera','Not started','Q1 2027','PAY-146',6),
+    C('Rate limiting for public APIs',3,'M','No outages from traffic spikes','next','Dev','Not started','Q1 2027','PAY-152',4),
+    C('Multi-currency payments',2,'L','First 20 international merchants','later','Aisha','Not started','Q3 2027','PAY-160',11),
+    C('Public API sandbox',0,'M','Time to first API call under one day','later','Dev','Not started','Q2 2027','PAY-166',8),
+    C('Referral programme for merchants',0,'M','15% of new merchants come from referrals','later','Rahul','Not started','Q2 2027','PAY-171',6),
+    C('Audit log for compliance',4,'M','Annual audit passes with no findings','later','Meera','Not started','Q3 2027','PAY-178',3),
+    C('Mobile app for merchants',1,'L','Mobile reaches 30% of weekly active merchants','later','Aisha','Not started','Q3 2027','PAY-183',10)];
+  cs[1].b=cs[7].id;cs[4].b=cs[1].id;
+  return{cap:10,jira:'',sortv:false,goals:g,cards:cs,log:[{t:Date.now(),m:'Sample board loaded'}]};
+}
+function norm(s){
+  s.cap=s.cap>0?+s.cap:10;s.jira=typeof s.jira==='string'?s.jira:'';s.goals=s.goals||[];s.log=s.log||[];s.sortv=!!s.sortv;
+  s.cards=(s.cards||[]).map(function(c){return{id:c.id||uid(),t:String(c.t||''),g:c.g||'',e:PT[c.e]?c.e:'M',m:String(c.m||''),col:CK.indexOf(c.col)>-1?c.col:'later',o:String(c.o||''),s:ST.indexOf(c.s)>-1?c.s:'Not started',q:String(c.q||''),j:String(c.j||''),b:c.b||'',v:+c.v||0}});
+  return s;
+}
+function load(){try{var v=localStorage.getItem('rb2');return v?norm(JSON.parse(v)):null}catch(e){return null}}
+function save(){try{localStorage.setItem('rb2',JSON.stringify(S))}catch(e){}}
+S=load()||seed();
+function goal(id){return S.goals.filter(function(g){return g.id===id})[0]}
+function find(id){return S.cards.filter(function(c){return c.id===id})[0]}
+function inCol(c){return S.cards.filter(function(x){return x.col===c})}
+function pts(a){return a.reduce(function(s,c){return s+PT[c.e]},0)}
+function nm(c){return '“'+(c.t||'Untitled')+'”'}
+function jlink(k){
+  if(!k)return '';var b=S.jira.replace(/\/+$/,'');
+  return /^https:\/\//.test(b)?'<a class="ef" href="'+esc(b+'/browse/'+encodeURIComponent(k))+'" target="_blank" rel="noopener">'+esc(k)+'</a>':'<span class="ef">'+esc(k)+'</span>';
+}
+function dep(c){
+  var b=c.b&&find(c.b);if(!b)return '';
+  if(RK[b.col]>RK[c.col])return '<div class="dep warn">Depends on '+esc(nm(b))+', which is planned later</div>';
+  if(b.s!=='Done')return '<div class="dep">Waiting on '+esc(nm(b))+'</div>';
+  return '';
+}
+function opts(list,sel){return list.map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===sel?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')}
+function cardHtml(c){
+  var g=goal(c.g);
+  if(ed===c.id){
+    return '<div class="card" data-id="'+c.id+'"><input class="f" data-f="t" value="'+esc(c.t)+'" placeholder="What are we building?" aria-label="Title">'+
+    '<div class="r2"><select data-f="g" aria-label="Goal">'+opts([['','No goal']].concat(S.goals.map(function(x){return [x.id,x.n]})),c.g)+'</select><select data-f="e" aria-label="Effort">'+opts([['S','Small (1 pt)'],['M','Medium (3 pts)'],['L','Large (5 pts)']],c.e)+'</select></div>'+
+    '<div class="r2"><input data-f="o" value="'+esc(c.o)+'" placeholder="Owner" aria-label="Owner"><select data-f="q" aria-label="Quarter">'+opts(QS.map(function(q){return [q,q||'No quarter']}),c.q)+'</select></div>'+
+    '<div class="r2"><select data-f="s" aria-label="Status">'+opts(ST.map(function(s){return [s,s]}),c.s)+'</select><input data-f="j" value="'+esc(c.j)+'" placeholder="Jira key, e.g. PAY-123" aria-label="Jira key"></div>'+
+    '<select class="f" data-f="b" aria-label="Blocked by">'+opts([['','Not blocked by anything']].concat(S.cards.filter(function(x){return x.id!==c.id}).map(function(x){return [x.id,'Blocked by: '+(x.t||'Untitled')]})),c.b)+'</select>'+
+    '<input class="f" data-f="m" value="'+esc(c.m)+'" placeholder="Result we expect, e.g. support tickets down 30%" aria-label="Expected result">'+
+    '<div class="acts"><button class="primary" data-a="done">Done</button><button data-a="del">Delete</button></div></div>';
+  }
+  return '<div class="card" draggable="true" data-id="'+c.id+'"><div class="tags">'+(g?'<span class="tag" style="--gc:'+g.c+'">'+esc(g.n)+'</span>':'')+'<span class="ef">'+c.e+' · '+PT[c.e]+' pt</span></div>'+
+  '<div class="ti">'+esc(c.t||'Untitled')+'</div>'+(c.m?'<div class="me">Result: '+esc(c.m)+'</div>':'')+
+  '<div class="tags" style="margin:6px 0 0">'+(c.o?'<span class="ef">'+esc(c.o)+'</span>':'')+(c.q?'<span class="ef">'+esc(c.q)+'</span>':'')+'<span class="ef s-'+c.s.replace(/ /g,'-')+'">'+c.s+'</span>'+jlink(c.j)+'</div>'+dep(c)+
+  '<div class="acts"><button data-a="l" title="Move to the left column" aria-label="Move left">&larr;</button><button data-a="r" title="Move to the right column" aria-label="Move right">&rarr;</button><button data-a="u" title="Move up" aria-label="Move up">&uarr;</button><button data-a="d" title="Move down" aria-label="Move down">&darr;</button><button data-a="vote" title="Vote for this card">&#9650; '+c.v+'</button><button data-a="edit">Edit</button></div></div>';
+}
+function render(){
+  $('cap').value=S.cap;$('jira').value=S.jira;$('sortv').setAttribute('aria-pressed',S.sortv);
+  $('chips').innerHTML=S.goals.map(function(g){return '<button class="chip" style="--gc:'+g.c+'" data-g="'+g.id+'" aria-pressed="'+(flt===g.id)+'">'+esc(g.n)+'</button>'}).join('');
+  var owners=[];S.cards.forEach(function(c){if(c.o&&owners.indexOf(c.o)<0)owners.push(c.o)});
+  if(ofl&&owners.indexOf(ofl)<0)ofl='';
+  $('ofil').innerHTML='<option value="">All owners</option>'+owners.map(function(o){return '<option'+(o===ofl?' selected':'')+'>'+esc(o)+'</option>'}).join('');
+  $('board').innerHTML=COLS.map(function(c){
+    var all=inCol(c[0]),p=pts(all);
+    var show=all.filter(function(x){return(!flt||x.g===flt)&&(!ofl||x.o===ofl)});
+    if(S.sortv)show=show.slice().sort(function(a,b){return b.v-a.v});
+    var st=c[0]==='now'?(p>S.cap?'<span class="st bad">'+p+' of '+S.cap+' points: over by '+(p-S.cap)+'</span>':'<span class="st">'+p+' of '+S.cap+' points</span>'):'<span class="st">'+all.length+' cards, '+p+' points</span>';
+    return '<div class="col" data-c="'+c[0]+'"><h2>'+c[1]+st+'</h2><p class="d">'+c[2]+'</p>'+show.map(cardHtml).join('')+'<button class="add noprint" data-a="add" data-c="'+c[0]+'">+ Add card</button></div>';
+  }).join('');
+  $('goals').innerHTML=S.goals.map(function(g,i){return '<div class="gi" style="--gc:'+g.c+'"><i></i><input data-gi="'+i+'" value="'+esc(g.n)+'" aria-label="Goal name"><button data-rg="'+i+'" aria-label="Remove goal">&times;</button></div>'}).join('');
+  $('hist').innerHTML=S.log.length?S.log.map(function(l){return '<li><time>'+esc(new Date(l.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</time>'+esc(l.m)+'</li>'}).join(''):'<li>No changes yet.</li>';
+  save();
+}
+function moveTo(id,col,before){
+  var c=find(id);if(!c)return;
+  var ch=c.col!==col;
+  S.cards.splice(S.cards.indexOf(c),1);c.col=col;
+  var i=before?S.cards.indexOf(find(before)):-1;
+  if(i>-1)S.cards.splice(i,0,c);else S.cards.push(c);
+  if(ch)log('Moved '+nm(c)+' to '+CN[col]);
+}
+function shift(id,dir){
+  var c=find(id),list=inCol(c.col),k=list.indexOf(c),o=list[k+dir];if(!o)return;
+  var a=S.cards.indexOf(c),b=S.cards.indexOf(o);S.cards[a]=o;S.cards[b]=c;
+}
+$('board').addEventListener('click',function(e){
+  var t=e.target,a=t.dataset.a;if(!a)return;
+  if(a==='add'){var n={id:uid(),t:'',g:flt||'',e:'M',m:'',col:t.dataset.c,o:ofl,s:'Not started',q:'',j:'',b:'',v:0};S.cards.push(n);ed=n.id;log('Added a card to '+CN[n.col]);render();var f=document.querySelector('[data-f="t"]');if(f)f.focus();return}
+  var c=find(t.closest('.card').dataset.id),ci=CK.indexOf(c.col);
+  if(a==='edit')ed=c.id;
+  else if(a==='done')ed=null;
+  else if(a==='del'){log('Deleted '+nm(c));S.cards.splice(S.cards.indexOf(c),1);S.cards.forEach(function(x){if(x.b===c.id)x.b=''});ed=null}
+  else if(a==='l'&&ci>0)moveTo(c.id,CK[ci-1]);
+  else if(a==='r'&&ci<2)moveTo(c.id,CK[ci+1]);
+  else if(a==='u')shift(c.id,-1);
+  else if(a==='d')shift(c.id,1);
+  else if(a==='vote'){c.v++;log('Voted for '+nm(c)+' ('+c.v+')')}
+  render();
+});
+$('board').addEventListener('input',function(e){var f=e.target.dataset.f;if(!f)return;find(e.target.closest('.card').dataset.id)[f]=e.target.value;if(f==='e')render();save()});
+$('board').addEventListener('change',function(e){var f=e.target.dataset.f;if(!f)return;var c=find(e.target.closest('.card').dataset.id);log('Edited '+nm(c)+': '+LB[f]);if(f!=='t'&&f!=='m'&&f!=='o'&&f!=='j')render();else save()});
+$('board').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset.f==='t'){ed=null;render()}});
+$('board').addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.card');if(!c)return;drag=c.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move';c.classList.add('drag')});
+$('board').addEventListener('dragend',function(){drag=null;render()});
+$('board').addEventListener('dragover',function(e){var col=e.target.closest('.col');if(!col||!drag)return;e.preventDefault();Array.prototype.forEach.call(document.querySelectorAll('.col.over'),function(x){x.classList.remove('over')});col.classList.add('over')});
+$('board').addEventListener('drop',function(e){
+  var col=e.target.closest('.col');if(!col||!drag)return;e.preventDefault();
+  var el=e.target.closest('.card'),before=el&&el.dataset.id!==drag?el.dataset.id:null;
+  moveTo(drag,col.dataset.c,before);drag=null;render();
+});
+$('chips').addEventListener('click',function(e){var g=e.target.dataset.g;if(!g)return;flt=flt===g?null:g;render()});
+$('ofil').onchange=function(){ofl=$('ofil').value;render()};
+$('sortv').onclick=function(){S.sortv=!S.sortv;render()};
+$('cap').addEventListener('input',function(){var v=parseInt($('cap').value,10);if(v>0){S.cap=v;render();$('cap').focus()}});
+$('jira').addEventListener('change',function(){S.jira=$('jira').value.trim();render()});
+$('goals').addEventListener('change',function(e){var i=e.target.dataset.gi;if(i===undefined)return;S.goals[+i].n=e.target.value.trim()||'Goal';render()});
+$('goals').addEventListener('click',function(e){var i=e.target.dataset.rg;if(i===undefined)return;var g=S.goals.splice(+i,1)[0];S.cards.forEach(function(c){if(c.g===g.id)c.g=''});if(flt===g.id)flt=null;log('Removed goal '+g.n);render()});
+$('addg').onclick=function(){var n=$('newg').value.trim();if(!n)return;S.goals.push({id:'g'+Math.random().toString(36).slice(2,7),n:n,c:PAL[S.goals.length%PAL.length]});log('Added goal '+n);$('newg').value='';render()};
+$('sample').onclick=function(){S=seed();flt=null;ofl='';ed=null;render()};
+$('clear').onclick=function(){log('Cleared the board');S.cards=[];ed=null;render()};
+$('clrh').onclick=function(){S.log=[];render()};
+$('print').onclick=function(){ed=null;render();window.print()};
+$('exp').onclick=function(){
+  $('io').value=JSON.stringify({cap:S.cap,jira:S.jira,goals:S.goals,cards:S.cards},null,1);$('io').select();
+  var done=function(){$('msg').textContent='The board is in the box. Copy it and send it to a teammate.'};
+  try{navigator.clipboard.writeText($('io').value).then(function(){$('msg').textContent='Copied the board as JSON.'},done)}catch(err){done()}
+};
+$('imp').onclick=function(){
+  try{
+    var d=JSON.parse($('io').value);
+    if(!d||!Array.isArray(d.cards)||!Array.isArray(d.goals))throw new Error('shape');
+    var l=S.log;S=norm({cap:d.cap,jira:d.jira,goals:d.goals,cards:d.cards,log:l});
+    log('Imported a board with '+S.cards.length+' cards');ed=null;flt=null;ofl='';
+    $('msg').textContent='Imported '+S.cards.length+' cards.';render();
+  }catch(err){$('msg').textContent='That doesn’t look like an exported board. Export one first, then paste its full text.'}
+};
+$('copy').onclick=function(){
+  var t=COLS.map(function(c){var l=inCol(c[0]);return c[1].toUpperCase()+' ('+pts(l)+' points)\n'+(l.length?l.map(function(x){var g=goal(x.g),b=x.b&&find(x.b);return '- '+(x.t||'Untitled')+' ['+(g?g.n+', ':'')+x.e+']'+(x.o?' | Owner: '+x.o:'')+(x.q?' | '+x.q:'')+' | '+x.s+(x.j?' | '+x.j:'')+(b?' | Blocked by: '+b.t:'')+(x.m?' | Result: '+x.m:'')+' | '+x.v+' votes'}).join('\n'):'- (empty)')}).join('\n\n');
+  $('io').value=t;$('io').select();$('msg').textContent='The roadmap is in the box above as text. Copy it into your doc.';
+};
+render();
+})();
+</script>
+</body>
+</html>
